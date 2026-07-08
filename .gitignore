@@ -13,6 +13,13 @@ OOP/Lab-1/3
 OOP/Lab-1/4
 OOP/Lab-1/5
 
+# Ignore specific extensionless executables generated in Lab-2
+OOP/Lab-2/1
+OOP/Lab-2/2
+OOP/Lab-2/3
+OOP/Lab-2/4
+OOP/Lab-2/5
+
 # Documents and binaries
 *.pdf
 *.doc

@@ -10,13 +10,13 @@ public:
     Counter()
     {
         count++;
-        cout << "Object Created" << endl;
+        cout << "Object Created\n";
     }
 
     ~Counter()
     {
         count--;
-        cout << "Object Destroyed" << endl;
+        cout << "Object Destroyed\n";
     }
 
     static int getCount()
@@ -29,27 +29,21 @@ int Counter::count = 0;
 
 int main()
 {
-    cout << "Current Count: " << Counter::getCount() << endl;
+    cout << "Count: " << Counter::getCount() << endl;
 
     Counter c1;
-    cout << "Current Count: " << Counter::getCount() << endl;
-
     Counter c2;
-    cout << "Current Count: " << Counter::getCount() << endl;
+
+    cout << "Count: " << Counter::getCount() << endl;
 
     {
         Counter c3;
-        Counter c4;
-
-        cout << "Current Count: " << Counter::getCount() << endl;
+        cout << "Count: " << Counter::getCount() << endl;
     }
 
-    cout << "Current Count after inner scope: " << Counter::getCount() << endl;
+    cout << "Count: " << Counter::getCount() << endl;
 
-    Counter c5;
-    cout << "Current Count: " << Counter::getCount() << endl;
-
-    cout << "\nBy Ankit Khatri KC" << endl;
+    cout << "\nBy Ankit Khatri KC\n"<<endl;
 
     return 0;
 }

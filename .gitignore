@@ -20,6 +20,18 @@ OOP/Lab-2/3
 OOP/Lab-2/4
 OOP/Lab-2/5
 
+# Ignore specific extensionless executables generated in Lab-3
+OOP/Lab-3/1
+OOP/Lab-3/2
+OOP/Lab-3/3
+OOP/Lab-3/4
+
+# Ignore specific extensionless executables generated in Lab-4
+OOP/Lab-4/1
+OOP/Lab-4/2
+OOP/Lab-4/3
+OOP/Lab-4/4
+
 # Documents and binaries
 *.pdf
 *.doc

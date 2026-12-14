@@ -4,16 +4,18 @@ using namespace std;
 class ComplexNumber
 {
 private:
-    float real, imag;
+    int real, imag;
 
 public:
+    // Default constructor
     ComplexNumber()
     {
         real = 0;
         imag = 0;
     }
 
-    ComplexNumber(float r, float i)
+    // Parameterized constructor
+    ComplexNumber(int r, int i)
     {
         real = r;
         imag = i;
@@ -46,21 +48,13 @@ public:
 
 int main()
 {
-    float r1, i1, r2, i2;
-
-    cout << "Enter real and imaginary part of first complex number: ";
-    cin >> r1 >> i1;
-
-    cout << "Enter real and imaginary part of second complex number: ";
-    cin >> r2 >> i2;
-
-    ComplexNumber c1(r1, i1);
-    ComplexNumber c2(r2, i2);
+    ComplexNumber c1(5, 3);
+    ComplexNumber c2(2, -4);
 
     ComplexNumber sum = c1.addComplex(c2);
     ComplexNumber diff = c1.subComplex(c2);
 
-    cout << "\nFirst Complex Number: ";
+    cout << "First Complex Number: ";
     c1.displayComplex();
 
     cout << "\nSecond Complex Number: ";
@@ -72,7 +66,7 @@ int main()
     cout << "\nDifference: ";
     diff.displayComplex();
 
-    cout << "\n\nBy Ankit Khatri KC" << endl;
+    cout << "\nBy Ankit Khatri KC\n"<<endl;
 
     return 0;
 }

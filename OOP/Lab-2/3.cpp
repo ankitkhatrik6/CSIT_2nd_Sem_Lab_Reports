@@ -7,6 +7,7 @@ private:
     double length, breadth, height;
 
 public:
+    // Default constructor
     Room()
     {
         length = 10;
@@ -14,6 +15,7 @@ public:
         height = 10;
     }
 
+    // Parameterized constructor
     Room(double l, double b, double h)
     {
         length = l;
@@ -21,6 +23,7 @@ public:
         height = h;
     }
 
+    // Copy constructor
     Room(const Room &r)
     {
         length = r.length;
@@ -38,43 +41,32 @@ public:
         return length * breadth * height;
     }
 
-    void displayRoom()
+    void display()
     {
-        cout << "\nLength : " << length << " ft" << endl;
-        cout << "Breadth: " << breadth << " ft" << endl;
-        cout << "Height : " << height << " ft" << endl;
-        cout << "Floor Area : " << calculateArea() << " sq.ft" << endl;
-        cout << "Volume     : " << calculateVolume() << " cu.ft" << endl;
+        cout << "\nLength : " << length;
+        cout << "\nBreadth: " << breadth;
+        cout << "\nHeight : " << height;
+        cout << "\nArea   : " << calculateArea();
+        cout << "\nVolume : " << calculateVolume();
     }
 };
 
 int main()
 {
-    Room r1;
+    Room r1;              // Default constructor
+    Room r2(12, 15, 10);  // Parameterized constructor
+    Room r3(r2);          // Copy constructor
 
-    double l, b, h;
+    cout << "Room 1:";
+    r1.display();
 
-    cout << "Enter Length: ";
-    cin >> l;
-    cout << "Enter Breadth: ";
-    cin >> b;
-    cout << "Enter Height: ";
-    cin >> h;
+    cout << "\n\nRoom 2:";
+    r2.display();
 
-    Room r2(l, b, h);
+    cout << "\n\nRoom 3 (Copy of Room 2):";
+    r3.display();
 
-    Room r3(r2);
-
-    cout << "\nDefault Constructor:";
-    r1.displayRoom();
-
-    cout << "\nParameterized Constructor:";
-    r2.displayRoom();
-
-    cout << "\nCopy Constructor:";
-    r3.displayRoom();
-
-    cout << "\nBy Ankit Khatri KC" << endl;
+    cout << "\nBy Ankit Khatri KC\n"<<endl;
 
     return 0;
 }

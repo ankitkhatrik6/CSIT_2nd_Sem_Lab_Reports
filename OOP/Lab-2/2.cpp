@@ -15,20 +15,19 @@ public:
         empId = id;
         name = n;
         basicSalary = basic;
-        hra = da = grossSalary = tax = netSalary = 0;
     }
 
     void calculateGrossSalary()
     {
-        hra = 0.20 * basicSalary;
-        da = 0.10 * basicSalary;
+        hra = basicSalary * 0.20;
+        da = basicSalary * 0.10;
         grossSalary = basicSalary + hra + da;
     }
 
     void calculateNetSalary()
     {
         if (grossSalary > 50000)
-            tax = 0.10 * grossSalary;
+            tax = grossSalary * 0.10;
         else
             tax = 0;
 
@@ -37,43 +36,27 @@ public:
 
     void displaySalarySlip()
     {
-        cout << "\n========== Salary Slip ==========\n";
-        cout << "Employee ID   : " << empId << endl;
-        cout << "Employee Name : " << name << endl;
-        cout << "Basic Salary  : " << basicSalary << endl;
-        cout << "HRA (20%)     : " << hra << endl;
-        cout << "DA (10%)      : " << da << endl;
-        cout << "Gross Salary  : " << grossSalary << endl;
-        cout << "Tax           : " << tax << endl;
-        cout << "Net Salary    : " << netSalary << endl;
-        cout << "=================================\n";
+        cout << "\n------ Salary Slip ------";
+        cout << "\nEmployee ID : " << empId;
+        cout << "\nName        : " << name;
+        cout << "\nBasic Salary: " << basicSalary;
+        cout << "\nHRA         : " << hra;
+        cout << "\nDA          : " << da;
+        cout << "\nGross Salary: " << grossSalary;
+        cout << "\nTax         : " << tax;
+        cout << "\nNet Salary  : " << netSalary;
     }
 };
 
 int main()
 {
-    int id;
-    string name;
-    float basicSalary;
-
-    cout << "Enter Employee ID: ";
-    cin >> id;
-
-    cin.ignore();
-
-    cout << "Enter Employee Name: ";
-    getline(cin, name);
-
-    cout << "Enter Basic Salary: ";
-    cin >> basicSalary;
-
-    Employee e(id, name, basicSalary);
+    Employee e(101, "Ankit", 60000);
 
     e.calculateGrossSalary();
     e.calculateNetSalary();
     e.displaySalarySlip();
 
-    cout << "By Ankit Khatri KC" << endl;
+    cout << "\nBy Ankit Khatri KC\n"<<endl;
 
     return 0;
 }
